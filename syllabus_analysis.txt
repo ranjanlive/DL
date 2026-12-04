@@ -1,0 +1,155 @@
+========================================================================================
+DEEP LEARNING (PEC-CSD701A / PEC-CSM701A) - SYLLABUS & QUESTION BANK ANALYSIS
+========================================================================================
+
+1. OVERVIEW & FILE INVENTORY
+----------------------------
+- Official Syllabus (CSE-DS Sem VII): PEC-CSD701A - Deep Learning (PE / Elective-IV, 3L, 3 Credits, 45 Hours, 100 Marks)
+  Source: B.Tech_CSE-DS_Sem7_Simplified_Syllabus.txt (Lines 129-191)
+- Question Bank PDF: deep learning 1.pdf (48 pages; header lists Course Code: PEC-CSM701A)
+  Total Extracted Questions: 413
+    * Multiple Choice Questions (MCQs): 320  -> mcq_questions.txt  (Q1..Q320, Roman (i)..(cccxx))
+    * Short Answer Type Questions:       51  -> short_questions.txt (Q2..Q52)
+    * Long Answer Type Questions:        42  -> long_questions.txt  (Q53..Q94, including 65.1)
+- Class Notes PDFs in Workspace:
+  Two identical sets of 5 Module PDFs (63507..63512 and 65051..65053, 22 pages each, 2026-27 revised).
+
+
+2. MODULE-WISE SYLLABUS HOURS vs. QUESTION BANK COVERAGE
+--------------------------------------------------------
+Syllabus Total: 45 Lecture Hours across 5 Modules | Question Bank Total: 413 Questions
+
++---------------------------------------------------+-----+-------+-----+-------+------+-------+-------+
+| Module                                            | Hrs | % Hrs | MCQ | Short | Long | Total |  % QB |
++---------------------------------------------------+-----+-------+-----+-------+------+-------+-------+
+| Module I:   Introduction to Deep Learning         |  7H | 15.6% |  50 |     6 |    3 |    59 | 14.3% |
+| Module II:  Feed Forward Networks                 |  7H | 15.6% |  64 |    12 |    8 |    84 | 20.3% |
+| Module III: Convolutional Networks                |  9H | 20.0% |  56 |     7 |   10 |    73 | 17.7% |
+| Module IV:  Recurrent Neural Networks             |  8H | 17.8% |  60 |    11 |   10 |    81 | 19.6% |
+| Module V:   Deep Generative Models & Applications | 14H | 31.1% |  90 |    15 |   11 |   116 | 28.1% |
++---------------------------------------------------+-----+-------+-----+-------+------+-------+-------+
+| TOTAL                                             | 45H | 100%  | 320 |    51 |   42 |   413 | 100%  |
++---------------------------------------------------+-----+-------+-----+-------+------+-------+-------+
+
+Key Alignment Observations:
+- Question distribution aligns closely with lecture-hour weightage: Module V has the highest share
+  in both syllabus hours (31.1%) and questions (28.1%).
+- Module II (Feed Forward Networks) is slightly over-represented in the Question Bank (20.3% of Qs
+  vs. 15.6% of hours), reflecting heavy testing on MLPs, Backpropagation, ERM, Regularization, and
+  Autoencoders (including numerical forward/backward pass problems).
+- Module III (Convolutional Networks) has the highest proportion of Long Answer + Numerical matrix
+  problems relative to its MCQs (10 Long Qs, including 4 matrix convolution problems).
+
+
+3. MODULE-BY-MODULE TOPIC MAPPING & HIGH-YIELD FOCUS AREAS
+----------------------------------------------------------
+
+[Module I: Introduction to Deep Learning — 7H | 59 Qs (50 MCQ, 6 Short, 3 Long)]
+Official Syllabus Topics:
+  - Biological Neuron (dendrite, axon, synapse, soma, myelin sheath, Hebbian learning, membrane potential)
+  - Idea of computational units, McCulloch-Pitts (MCP) unit & thresholding logic (AND/OR/NOT gates)
+  - Linear Perceptron, Perceptron Learning Algorithm (PLA), Convergence Theorem (linearly separable data)
+High-Yield Questions:
+  - Numericals: Short Q2 (MCP firing threshold), Short Q6 (membrane potential V_m), Short Q7 (Linear Perceptron step activation)
+  - Core Theory: Long Q53 (MCP model, logic gates, limitations: linearity, no learning, binary output),
+                 Long Q57-Q60 (thresholding vs Sigmoid/ReLU, linearly vs non-linearly separable / XOR failure)
+
+[Module II: Feed Forward Networks — 7H | 84 Qs (64 MCQ, 12 Short, 8 Long)]
+Official Syllabus Topics:
+  - Multilayer Perceptron (MLP), activation functions (Sigmoid, ReLU, Tanh, Softmax)
+  - Gradient Descent (Batch, Mini-Batch, Stochastic; learning rate; vanishing gradients)
+  - Backpropagation (forward pass, backward pass, chain rule)
+  - Empirical Risk Minimization (ERM) & Overfitting
+  - Regularization (L1/Lasso, L2/Ridge, Dropout)
+  - Autoencoders (encoder, decoder, bottleneck/latent space, contractive/deep/denoising)
+High-Yield Questions:
+  - Numericals: Short Q8 (MLP forward pass), Short Q9 (MLP backprop), Long Q54 & Q55 (MLP forward pass),
+                Long Q93 (full Backpropagation derivation + numerical example)
+  - Core Theory: Long Q56 (ERM overfitting & regularization math), Long Q61-Q64 (forward/backward pass,
+                 GD vs Backprop, activation non-linearity, chain rule), Short Q15-Q22
+
+[Module III: Convolutional Networks — 9H | 73 Qs (56 MCQ, 7 Short, 10 Long)]
+Official Syllabus Topics:
+  - Convolution Operation & Data Types (RGB channels, padding, stride, feature maps, receptive field, correlation vs convolution)
+  - Variants of Basic Convolution Function: Shared vs. Unshared Convolution, Tiled Convolution
+  - Structured Outputs (object detection bounding boxes, image generation/segmentation)
+  - Efficient Convolution Algorithms: Winograd (small 3x3 kernels), FFT-based convolution (large kernels)
+  - Random or Unsupervised Features: 3 strategies (random init, hand-designed, unsupervised criterion / Greedy Layer-Wise Pretraining)
+  - Architectures: LeNet-5 (32x32 input, 5x5 filters, avg pooling, sigmoid/tanh, MNIST), AlexNet (224x224x3, 8 layers, ReLU, dropout, max pooling, ImageNet)
+  - Beyond strict syllabus/M3 notes: VGG-16 (Long Q94: 16 layers, 3x3 convs, ~138M params), Max/Average Pooling & Data Flattening (Short Q33-Q35)
+High-Yield Questions:
+  - Matrix/Diagram Problems: Long Q65.1 (CNN RGB architecture), Long Q76-Q79 (traditional, tiled, zero-padded, unshared convolution on 3x3 / 4x4 matrices)
+  - Core Theory: Long Q80 (Winograd), Long Q81 (Greedy layer-wise pretraining), Long Q82 (FFT convolution),
+                 Long Q83 (AlexNet), Long Q94 (VGG-16), Short Q36-Q41
+
+[Module IV: Recurrent Neural Networks — 8H | 81 Qs (60 MCQ, 11 Short, 10 Long)]
+Official Syllabus Topics:
+  - Recurrent Neural Networks & BPTT (Backpropagation Through Time, vanishing & exploding gradients)
+  - Bidirectional RNNs (forward + backward hidden states, past + future context, memory/real-time trade-off)
+  - Deep Recurrent Networks (stacked recurrent layers, hierarchical sequence abstraction)
+  - Recursive Neural Networks (RecNNs: tree-structured data, syntactic parsing in NLP)
+  - LSTM & Other Gated RNNs (LSTM memory cell + forget/input/output gates; GRU update/reset gates; MGU, SRU)
+High-Yield Questions:
+  - Long Q66-Q75 cover the entire Module IV systematically (RNN structure, BPTT vs standard backprop,
+    vanishing/exploding gradients, BiRNN apps & trade-offs, LSTM vs RNN, GRU reset vs LSTM forget gate, MGU/SRU).
+
+[Module V: Deep Generative Models & Applications — 14H | 116 Qs (90 MCQ, 15 Short, 11 Long)]
+Official Syllabus Topics:
+  - Boltzmann Machines (undirected, fully connected, symmetric weights, energy function)
+  - Restricted Boltzmann Machines (RBMs: bipartite, no intra-layer connections)
+  - MCMC & Gibbs Sampling (approximating joint distribution, alternating sampling)
+  - Gradient computations in RBMs: Contrastive Divergence (CD), positive phase vs. negative phase
+  - Deep Belief Networks (DBNs: stacked RBMs, greedy layer-wise pretraining + fine-tuning)
+  - Deep Boltzmann Machines (DBMs: undirected deep latent layers, higher computational cost)
+  - Applications: Large-Scale Deep Learning (GPUs, massive datasets), Computer Vision, Speech Recognition, NLP
+Extended Topics Heavily Tested in Question Bank (NOT in PEC-CSD701A Class Notes):
+  - Generative Adversarial Networks (GANs): Generator vs. Discriminator, Mode Collapse (Short Q42, Q45; Long Q85, Q86; MCQs)
+  - Variational Autoencoders (VAEs): Probabilistic latent space (μ, σ), reconstruction + KL divergence loss (Long Q84, Q86; MCQs)
+  - Autoregressive Models: PixelRNN, GPT (Short Q48; MCQs)
+  - Speech Recognition Details: ASR pipeline (Acoustic Model, Language Model, Lexicon, Viterbi/Beam Decoder),
+    MFCCs, CTC (blank token, variable-length alignment), WER (Long Q91, Q92; MCQs 101-110)
+  - NLP Details: Tokenization (Short Q43), Named Entity Recognition / NER (Short Q51), Lemmatization (Short Q52)
+
+
+4. CRITICAL OBSERVATIONS, GAPS & SOURCE PDF ERRATA (EXAM PREP WARNINGS)
+------------------------------------------------------------------------
+1. Course Code Mismatch (PEC-CSD701A vs. PEC-CSM701A):
+   The syllabus and class notes are for PEC-CSD701A, while the Question Bank is titled PEC-CSM701A.
+   Consequently, the Question Bank tests several topics NOT present in the PEC-CSD701A Class Notes:
+     * GANs, VAEs, and Autoregressive Models (PixelRNN/GPT)
+     * VGG-16 architecture (Long Q94)
+     * Detailed Winograd & FFT convolution complexity/trade-offs (Long Q80, Q82)
+     * Contrastive Divergence (CD) positive/negative phase (Short Q49, Long Q89)
+     * Speech Recognition internals (MFCC, CTC, WER, Lexicon/Decoder) & NLP preprocessing (Tokenization, NER, Lemmatization)
+   Recommendation: Study the PEC-CSD701A Class Notes for core Modules I-V AND use the extracted Question Bank answers for the extended topics above.
+
+2. Missing / Broken External Answer Images in Source PDF (7 Questions):
+   The following questions in deep learning 1.pdf contain broken HTML <input type="image" src="/apttest/fck_image/..."> tags instead of rendered answers:
+     * Short Q33 (labeled 331.): Data flattening with example for RGB image
+     * Short Q34: Max pooling with example for digital image
+     * Short Q35 (labeled 351.): Average pooling with example for digital image
+     * Long Q76: Traditional convolution on 3x3 matrix with 2x2 identity kernel
+     * Long Q77: Tiled convolution on 4x4 matrix with 2x2 identity kernel
+     * Long Q78: Zero-padded convolution on 3x3 matrix with 2x2 identity kernel
+     * Long Q79: Unshared convolution on 3x3 matrix with 4 given 2x2 filters
+   Note: For Long Q76-Q79, the input matrices and filters were extracted from the embedded question images, so you should work out these 4 matrix calculations manually for practice.
+
+3. Truncated / Clipped Questions & Answers in Source PDF:
+   - Short Q2: Question text begins mid-sentence ("x1 and x2, weights w1 = 2...").
+   - Short Q9: Answer image cuts off mid-line in Step 2.3 ("δ_h = 0.115 × 0.4 × 0.622 × ...").
+
+4. Question Bank Key / Typo Quirks to Watch Out For:
+   - MCQ Q109 (cix): "Identify what does WER (Word Error Rate) measure in speech recognition."
+     The Question Bank marks `a) The percentage of words recognized correctly` as Correct Answer, whereas technically WER measures the word *error* rate ((Substitutions + Deletions + Insertions) / Total Words), not accuracy. Keep both the technical definition and the QB's marked key in mind.
+   - MCQ Q131, Q155, Q181: Source PDF omitted some option labels (`c)`/`d)`), restored sequentially in `mcq_questions.txt`.
+   - Duplicate MCQ: "Identify the primary purpose of a Boltzmann Machine." appears twice (in Q71 and later in the bank).
+   - MCQ Correct Answer Distribution: a=69 (21.6%), b=121 (37.8%), c=82 (25.6%), d=48 (15.0%) — heavily skewed toward option (b).
+
+
+5. COURSE OUTCOMES (CO) COVERAGE CHECK
+--------------------------------------
+- CO1 (Terminology): Thoroughly tested via 320 MCQs across all 5 modules.
+- CO2 (Basic Concepts): Covered by Module I & II Short/Long questions (MCP, Perceptron, MLP, GD, Backprop, ERM, Regularization).
+- CO3 (CNN, RNN & Deep Learning Algorithms for Real-World Apps): Covered by Module III & IV Short/Long questions plus Module V CV/ASR/NLP application questions.
+- CO4 (Design Challenges): Covered by vanishing/exploding gradients, BPTT, BiRNN memory trade-offs, overfitting/ERM, mode collapse in GANs, DBM training complexity, and large-scale GPU cost.
+========================================================================================

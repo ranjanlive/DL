@@ -1,0 +1,189 @@
+========================================================================================
+DEEP LEARNING (Course Code: PEC-CSM701A / PEC-CSD701A) - QUESTION BANK
+SHORT ANSWER TYPE QUESTIONS (Q2 - Q52) (Total: 51)
+========================================================================================
+
+2. [Source PDF starts mid-sentence:] x1 and x2, weights w1 = 2 and w2 = -1, and a threshold θ = 1, determine the output for inputs x1 = 1 and x2 = 0
+Answer: z = w1 * x1 + w2 * x2 = 2 * 1 + (-1) * 0 = 2
+The neuron will fire (output = 1) if z >= θ, which means:
+2 >= 1 (True)
+
+3. State the significance of Hebbian learning in biological neurons and its influence on the development of learning rules in artificial neural networks.
+Answer: Hebbian learning is a principle in neuroscience stating that the connection between two neurons strengthens when they are activated together repeatedly ("cells that fire together wire together"). This principle has inspired learning rules in artificial neural networks, such as the idea of reinforcing connections that contribute to correct outputs (as in weight updates during backpropagation). Hebbian learning has influenced the development of algorithms that mimic this associative learning process.
+
+4. Describe the concept of a "threshold" in biological neurons and its equivalent in artificial neurons.
+Answer: In biological neurons, the threshold is the critical level of membrane potential that must be reached for the neuron to fire an action potential. If the cumulative input reaches this threshold, the neuron will transmit a signal. In artificial neurons, a similar concept exists within the activation function, where the neuron will "fire" (become active) if the weighted sum of inputs surpasses a certain threshold. This threshold ensures that only significant inputs lead to activation.
+
+5. Tell how learning occurs in a biological neuron and draw a parallel with how learning is achieved in artificial neural networks.
+Answer: Learning in biological neurons occurs through synaptic plasticity, where the strength of synaptic connections changes based on experience, often following Hebbian principles ("cells that fire together wire together"). In artificial neural networks, learning is achieved by adjusting the weights of connections between neurons through algorithms like backpropagation, based on the error in the output. Both processes involve modifying connection strengths to improve performance or adapt to new information.
+
+6. Describe the process of calculating the membrane potential of a biological neuron given synaptic weights w = [0.5, -0.3, 0.8] and inputs x = [1, 2, 0.5]. Include the effect of a resting potential b = -0.2 in your description.
+Answer: To calculate the membrane potential V_m, sum the products of each weight w_i and corresponding input x_i, and then add the resting potential b:
+V_m = sum_{i=1}^{3} w_i * x_i + b = (0.5 × 1) + (-0.3 × 2) + (0.8 × 0.5) - 0.2
+V_m = 0.5 - 0.6 + 0.4 - 0.2 = 0.1
+This process results in a membrane potential V_m = 0.1.
+
+7. Explain how a linear perceptron determines whether to activate or not, using the weights w = [0.4, 0.7], bias b = -0.5, and input x = [1, 2]. Provide the mathematical steps.
+Answer: A linear perceptron determines activation by computing the net input z:
+z = w1 * x1 + w2 * x2 + b = (0.4 × 1) + (0.7 × 2) - 0.5 = 0.4 + 1.4 - 0.5 = 1.3
+The perceptron then applies a step function with a threshold of 0:
+Output = 1 if z >= 0, else 0
+Output = 1
+Since z = 1.3 >= 0, the perceptron activates.
+
+8. Produce the forward pass output of a multilayer perceptron with one hidden layer. Use the weights w11 = 0.2, w12 = 0.5 for the hidden layer, w21 = 0.7 for the output layer, biases b_h = -0.1 and b_o = 0.2, and inputs x = [1, 2]. Assume a sigmoid activation function.
+Answer: Step 1: Calculate the net input to the hidden layer neuron:
+z_h = w11 * x1 + w12 * x2 + b_h = (0.2 × 1) + (0.5 × 2) - 0.1 = 0.2 + 1.0 - 0.1 = 1.1
+Step 2: Apply the sigmoid activation function to the hidden layer neuron:
+a_h = σ(z_h) = 1 / (1 + e^(-1.1)) ≈ 0.750
+Step 3: Calculate the net input to the output layer neuron:
+z_o = w21 * a_h + b_o = 0.7 × 0.750 + 0.2 = 0.525 + 0.2 = 0.725
+Step 4: Apply the sigmoid activation function to the output neuron:
+Output = σ(z_o) = 1 / (1 + e^(-0.725)) ≈ 0.673
+
+9. Write the backpropagation equations for updating the weights in an MLP with one hidden layer. Start with initial weights w11 = 0.3, w12 = -0.2 for the hidden layer, and w21 = 0.4 for the output layer, biases b_h = 0.1 and b_o = -0.1, input x = [2, 1], and target y = 1. Include all necessary steps.
+Answer: Step 1: Forward Pass
+1. Compute the net input to the hidden layer:
+   z_h = w11 * x1 + w12 * x2 + b_h = (0.3 × 2) + (-0.2 × 1) + 0.1 = 0.6 - 0.2 + 0.1 = 0.5
+2. Apply the sigmoid activation function:
+   a_h = σ(z_h) = 1 / (1 + e^(-0.5)) ≈ 0.622
+3. Compute the net input to the output layer:
+   z_o = w21 * a_h + b_o = 0.4 × 0.622 - 0.1 = 0.2488 - 0.1 = 0.1488
+4. Apply the sigmoid activation function:
+   ŷ = σ(z_o) = 1 / (1 + e^(-0.1488)) ≈ 0.537
+Step 2: Backward Pass
+1. Compute the output error:
+   Error = y - ŷ = 1 - 0.537 = 0.463
+2. Compute the gradient for the output layer:
+   δ_o = Error × σ'(z_o) = 0.463 × 0.537 × (1 - 0.537) ≈ 0.115
+3. Compute the gradient for the hidden layer:
+   δ_h = δ_o × w21 × σ'(z_h) = 0.115 × 0.4 × 0.622 × [truncated in source PDF image]
+
+10. Evaluate McCulloch-Pitts Model
+Answer: The McCulloch-Pitts model is a simplified mathematical model of a biological neuron. It represents a neuron as a binary threshold unit with inputs, weights, and a threshold. The key principles are: Binary Inputs and Outputs: The neuron receives binary inputs (0 or 1) and produces a binary output (0 or 1). Weighted Sum: The inputs are multiplied by associated weights, and the sum of these weighted inputs is calculated. Threshold: The neuron has a threshold value, and the output is 1 if the weighted sum exceeds this threshold; otherwise, the output is 0. This model can represent simple logical operations: AND Gate: All inputs must be 1 to exceed the threshold and produce an output of 1. OR Gate: At least one input must be 1 to exceed the threshold and produce an output of 1. NOT Gate: Inverts the input, producing an output of 1 if the input is 0, and 0 if the input is 1. The model's simplicity made it foundational in the study of artificial neural networks and early computational theories.
+
+11. Compare the McCulloch-Pitts model to biological neurons. Highlight the similarities and differences between these two models of computation.
+Answer: The McCulloch-Pitts model is a simplified mathematical representation of a biological neuron, designed to perform logical operations. Similarities include the concept of inputs (synapses in biological neurons) and outputs (axon potential), as well as the idea that a neuron fires if the input exceeds a certain threshold. Differences are significant: biological neurons are much more complex, capable of graded responses and continuous signaling, whereas the McCulloch-Pitts model is binary and lacks the dynamics of real neurons, such as learning and adaptation over time.
+
+12. Discuss a Multilayer Perceptron (MLP), and how does it differ from a single-layer perceptron?
+Answer: A Multilayer Perceptron (MLP) is a type of artificial neural network that consists of multiple layers of neurons: an input layer, one or more hidden layers, and an output layer. Each neuron in a layer is connected to every neuron in the subsequent layer, making the network fully connected. The MLP can model complex non-linear relationships between inputs and outputs, unlike a single-layer perceptron, which can only model linear relationships. The hidden layers enable the MLP to learn intricate patterns and features in the data.
+
+13. State what is Gradient Descent, and why is it important in training neural networks?
+Answer: Gradient Descent is an optimization algorithm used to minimize the cost or loss function in neural networks by iteratively adjusting the model parameters (weights and biases). The algorithm calculates the gradient (partial derivatives) of the loss function with respect to each parameter and updates the parameters in the opposite direction of the gradient to reduce the error. Gradient Descent is crucial in training neural networks because it drives the learning process, helping the model to converge towards the optimal set of parameters that minimize the loss function.
+
+14. Explain the concept of Backpropagation and its role in training a neural network.
+Answer: Backpropagation is a supervised learning algorithm used for training neural networks. It involves two phases: the forward pass and the backward pass. During the forward pass, the input data is passed through the network to compute the output, and the loss is calculated. In the backward pass, the algorithm computes the gradient of the loss function with respect to each parameter by applying the chain rule, starting from the output layer and moving backward through the hidden layers. This gradient information is then used to update the parameters via Gradient Descent. Backpropagation is essential for efficiently computing the gradients necessary for training deep networks.
+
+15. Show what is Empirical Risk Minimization (ERM) in the context of machine learning?
+Answer: Empirical Risk Minimization (ERM) is a principle in machine learning where the goal is to find a model that minimizes the average loss (risk) over a given training dataset. The empirical risk is the average of the loss function values for all training examples, representing how well the model fits the data. By minimizing this empirical risk, the model is optimized to perform well on the observed data. However, ERM focuses solely on the training data and may lead to overfitting if the model becomes too complex, capturing noise instead of the underlying pattern.
+
+16. Show how does Regularization help in preventing overfitting in machine learning models?
+Answer: Regularization is a technique used to prevent overfitting in machine learning models by adding a penalty term to the loss function. This penalty discourages the model from fitting too closely to the training data, thereby reducing its complexity. Common forms of regularization include L1 (Lasso) and L2 (Ridge) regularization, which add penalties proportional to the absolute values or squares of the model parameters, respectively. By imposing this constraint, regularization encourages the model to maintain simpler, more generalizable solutions that perform better on unseen data.
+
+17. Discuss what are Autoencoders, and what are they typically used for in machine learning?
+Answer: Autoencoders are a type of unsupervised neural network used primarily for feature learning and dimensionality reduction. They consist of two main parts: an encoder, which compresses the input data into a lowerdimensional representation (latent space), and a decoder, which reconstructs the original data from this compressed representation. The goal of training an autoencoder is to minimize the reconstruction error, ensuring that the output is as close as possible to the input. Autoencoders are often used for tasks such as data compression, noise reduction, and anomaly detection.
+
+18. Write how does the learning rate affect the performance of Gradient Descent?
+Answer: The learning rate in Gradient Descent determines the size of the steps taken towards the minimum of the loss function. A learning rate that is too high can cause the algorithm to overshoot the minimum, leading to divergence, while a learning rate that is too low can make the convergence slow and potentially get stuck in local minima. Therefore, choosing an appropriate learning rate is crucial for efficient and effective training.
+
+19. Establish what is the purpose of the activation function in a Multilayer Perceptron?
+Answer: The activation function in a Multilayer Perceptron introduces non-linearity into the model, allowing it to learn and model complex patterns in the data. Without an activation function, the network would only be able to compute linear transformations of the input, regardless of the number of layers, limiting its ability to solve non- linear problems. Common activation functions include ReLU, Sigmoid, and Tanh.
+
+20. Write how does the choice of loss function impact the Backpropagation process?
+Answer: The choice of loss function directly impacts the gradients calculated during the Backpropagation process. The gradients of the loss function with respect to the model parameters guide the direction and magnitude of the parameter updates. Different loss functions are suited for different types of problems (e.g., cross-entropy loss for classification, mean squared error for regression), and choosing an appropriate loss function is crucial for the model to learn effectively.
+
+21. Distinguish what is the difference between stochastic, mini-batch, and batch Gradient Descent?
+Answer: Batch Gradient Descent computes the gradient of the loss function using the entire dataset, updating the parameters only once per epoch. It can be computationally expensive for large datasets. Stochastic Gradient Descent (SGD) updates the model parameters after every single training example, which makes the updates noisier but allows the model to escape local minima more easily. Mini-batch Gradient Descent is a compromise between the two, updating parameters after processing a small batch of data points, combining the benefits of both efficiency and robustness.
+
+22. Express what is the Vanishing Gradient problem in deep networks, and how does it affect learning?
+Answer: The Vanishing Gradient problem occurs when the gradients become extremely small during Backpropagation, particularly in deep networks. This can happen when using certain activation functions like the Sigmoid or Tanh. As a result, the earlier layers in the network receive very small gradient updates, slowing down learning and potentially preventing the network from converging. This problem is often addressed by using activation functions like ReLU, which maintain stronger gradients.
+
+23. Discuss about Deep Recurrent Networks, and illustrate its capabilities in comparison to standard RNNs.
+Answer: Deep Recurrent Networks are RNNs with multiple layers of recurrent units stacked on top of each other. By adding depth, these networks can model more complex and hierarchical patterns in sequential data. Each layer in a deep RNN passes its hidden state to the next layer, allowing the network to learn richer and more abstract representations of the input sequence.
+
+24. Explain the reason Deep Recurrent Networks have more power than shallow RNNs.
+Answer: Deep Recurrent Networks can learn hierarchical features at different levels of abstraction. For example, in a speech recognition task, lower layers might capture phonetic information, while higher layers capture more abstract linguistic patterns. This ability to capture multiple levels of features enables deep RNNs to model complex dependencies in the data more effectively than shallow RNNs.
+
+25. State the challenges encountered in training Deep Recurrent Networks and ways to address them.
+Answer: The main challenge in training deep RNNs is the vanishing and exploding gradient problem, which is exacerbated as the number of layers increases. Techniques to address these issues include gradient clipping (to prevent exploding gradients), using better initialization methods, and employing architectures like LSTMs or GRUs, which are specifically designed to mitigate the vanishing gradient problem. Additionally, regularization methods like dropout can help prevent overfitting in deep networks.
+
+26. Define Recursive Neural Networks (RecNNs) and differentiate their structure from RNNs.
+Answer: A Recursive Neural Network processes structured data, such as trees, rather than sequences. In a RecNN, each node in a tree represents a neural unit that combines the features of its children, recursively propagating information upward through the tree structure. This makes RecNNs ideal for tasks that involve hierarchical relationships, such as sentence parsing, where the structure of the data is inherently recursive.
+
+27. Describe the application of Recursive Neural Networks in natural language processing (NLP).
+Answer: Recursive Neural Networks are commonly used in NLP tasks that require understanding hierarchical structures, such as syntactic parsing and sentence structure modeling. For example, in sentence parsing, RecNNs can model the hierarchical relationships between words, phrases, and clauses, capturing both syntactic and semantic information.
+
+28. Write the main advantages of Recursive Neural Networks for processing structured data like trees.
+Answer: RecNNs excel at capturing hierarchical relationships in structured data, making them well-suited for tasks that involve trees, such as syntactic parsing in NLP, hierarchical clustering, and understanding abstract relationships. Their recursive nature allows them to model both local and global dependencies efficiently.
+
+29. Write the challenges associated with training Recursive Neural Networks.
+Answer: Training RecNNs can be computationally expensive, especially for large tree structures. Additionally, RecNNs face the vanishing gradient problem, similar to RNNs, which can make learning long-range dependencies difficult. They also require structured input data (e.g., trees), which may not be readily available for all types of problems.
+
+30. Write the role of the forget gate in an LSTM and its contribution to retaining long-term dependencies.
+Answer: The forget gate controls which portions of the memory cell's previous state should be retained or discarded. It allows the network to "forget" irrelevant information from earlier time steps while retaining crucial information for the future. By controlling the flow of information in this manner, the forget gate helps LSTMs maintain long-term dependencies without being overwhelmed by unnecessary information.
+
+31. Justify the statement with reason behind it: In some tasks, LSTMs outperform standard RNNs.
+Answer: LSTMs outperform standard RNNs in tasks that require learning long-term dependencies, such as timeseries forecasting, speech recognition, and machine translation. Standard RNNs struggle with long-term dependencies due to the vanishing gradient problem, while LSTMs can retain information over longer sequences, making them better suited for these tasks.
+
+32. Distinguish between LSTMs and GRUs, focusing on their differences in performance and complexity.
+Answer: GRUs are a simplified version of LSTMs, with only two gates (update gate and reset gate) compared to the three gates in LSTMs. GRUs combine the forget and input gates into a single update gate, simplifying the architecture. This makes GRUs computationally faster and easier to implement than LSTMs, but they may be less flexible in handling very long sequences. GRUs are often used when computational efficiency is more important, while LSTMs are preferred for tasks with complex dependencies.
+
+33. (labeled 331. in source PDF) Explain data flattening with example for RGB image.
+Answer: [Answer in source PDF is a broken external image link: <input type="image" src="/apttest/fck_image/10ans(1).png" width="743" height="304" />]
+
+34. Explain Max pooling with example for digital image.
+Answer: [Answer in source PDF is a broken external image link: <input type="image" src="/apttest/fck_image/11ans.png" width="847" height="239" />]
+
+35. (labeled 351. in source PDF) Explain Average pooling with example for digital image.
+Answer: [Answer in source PDF is a broken external image link: <input type="image" src="/apttest/fck_image/12ans.png" width="852" height="257" />]
+
+36. Discuss the 3 basic strategies for obtaining convolution kernels without supervised training.
+Answer: The most expensive part of conv network training is learning the features. There are 3 basic strategies for obtaining convolution kernels without supervised training. 1. Simply initialize randomly: random filters work well in convolutional networks. Inexpensive way to choose the architecture of a convolutional network: 1. Evaluate the performance of several convolutional network architecture by training only the last layer 2. Take the best of these architectures and train the entire architecture using a more expensive approach. 2. Design them by hand 3. Learn the kenel with an unsupervised criterion: Learning the features from unsupervised criterion allows them to be determined separately from the classifier layer at the top of the architecture.
+
+37. Discuss the application of structured output of convolutional neural network in image generation.
+Answer: Convolution networks can be used to output a high-D structured object, rather than just predicting a class label for a classification task or a real value for regression tasks. In Convolutional Neural Networks (CNNs), structured outputs refer to the output predictions that have a specific, meaningful structure, such as sequences, images, or graphs, rather than simple scalar values or independent class labels. Image Generation / Reconstruction: • Problem: Generate or reconstruct an image from input data. • Structure: The output is a complete 2D image or a sequence of frames that must maintain spatial and temporal structure. • Example: In autoencoders or GANs (Generative Adversarial Networks), the output could be a 64x64 image that resembles the input in some way, like generating realistic-looking faces.
+
+38. Illustrate the architecture of LeNet.
+Answer: LeNet is one of the earliest convolutional neural networks (CNNs) designed for image recognition tasks. It was developed by Yann LeCun and his colleagues in the late 1980s and early 1990s, and it played a crucial role in pioneering deep learning, particularly for tasks involving handwritten digit recognition, such as recognizing digits from the MNIST dataset. Architecture of LeNet-5: LeNet-5, the most famous version of the LeNet architecture, follows this structure: 1. Input Layer: o Takes a 32x32 grayscale image as input (e.g., a handwritten digit image from the MNIST dataset). 2. First Convolutional Layer (C1): o This layer applies six convolutional filters (each 5x5) to the input image, producing six feature maps of size 28x28. o The convolutional layer extracts low-level features like edges and textures. o Activation function: Traditionally, the LeNet architecture used the sigmoid or hyperbolic tangent (tanh) activation function. 3. Subsampling Layer (S2): o This is a pooling layer that reduces the size of the feature maps to 14x14 using average pooling with a 2x2 filter and a stride of 2. o Pooling helps reduce the spatial size of the representation and makes the network more robust to small translations of the input. 4. Second Convolutional Layer (C3): o This layer applies 16 convolutional filters (each 5x5) to the 14x14 pooled feature maps, resulting in 16 feature maps of size 10x10. o The network learns more complex patterns from the input. 5. Subsampling Layer (S4): o Another pooling layer, which reduces the feature maps to 5x5 using average pooling. 6. Fully Connected Layer (C5): o This layer takes the 5x5 feature maps from the previous layer and connects them to a fully connected layer with 120 neurons. It transforms the spatial features into a 1D feature vector for classification. 7. Fully Connected Layer (F6): o This is another fully connected layer with 84 neurons, followed by a final classification layer. 8. Output Layer: The final layer typically has 10 neurons (for the 10 digits 0-9 in the case of MNIST classification) and uses a softmax function to provide class probabilities.
+
+39. Describe the advantages and disadvantages of Unshared Convolution.
+Answer: The key benefits of unshared convolutional layers are: 1. Improved spatial localization: Unshared convolutional layers can capture more localized features, as each filter is applied to a specific region of the input data. 2. Increased flexibility: Unshared convolutional layers can learn more complex and diverse features, as each filter can be tailored to a specific region of the input data. 3. Better handling of spatial hierarchies: Unshared convolutional layers can better capture hierarchical features, such as edges and lines, which are important for many computer vision tasks. However, unshared convolutional layers also have some limitations: 1. Increased computational complexity: Unshared convolutional layers require more computations than traditional shared convolutional layers, as each filter needs to be applied to each spatial location. 2. Increased memory requirements: Unshared convolutional layers require more memory to store the filters and feature maps.
+
+40. Describe the advantages of Tiled Convolution.
+Answer: The key benefits of Tiled Convolution are: 1. Reduced computational complexity: By dividing the input data into smaller tiles, Tiled Convolution reduces the number of computations required for each filter. 2. Improved parallelization: Tiled Convolution allows for better parallelization, as multiple tiles can be processed independently using multiple processing units (e.g., GPUs or CPUs). 3. Memory efficiency: Tiled Convolution requires less memory to store the filters and output feature maps, as each tile is processed independently.
+
+41. Describe the application of structured output of convolutional neural network in object detection.
+Answer: Convolution networks can be used to output a high-D structured object, rather than just predicting a class label for a classification task or a real value for regression tasks. In Convolutional Neural Networks (CNNs), structured outputs refer to the output predictions that have a specific, meaningful structure, such as sequences, images, or graphs, rather than simple scalar values or independent class labels. Object Detection: • Problem: Detect and classify multiple objects within an image, along with their positions. • Structured output: In object detection tasks like YOLO- Real Time Object Detection, the output structure contains multiple bounding box coordinates (e.g., top- left corner, width, height) along with the associated class label for each detected object.
+
+42. Describe the basic structure of a Generative Adversarial Network (GAN) and the role of its two components.
+Answer: A GAN has two main components: The Generator and the Discriminator. The Generator takes random noise as input and generates synthetic data samples, while the Discriminator receives both real and generated samples and learns to distinguish between them. The two networks train simultaneously, improving each other iteratively, the Generator aims to fool the Discriminator, and the Discriminator tries to accurately identify real from fake samples.
+
+43. Define Tokenization in NLP.
+Answer: Tokenization is the process of breaking down a text into smaller units called tokens. These tokens can be words, phrases, or subwords. It serves as the first step in NLP pipelines, facilitating analysis by segmenting text into understandable components. For example, the sentence I love NLP would be tokenized into [I, love, NLP].
+
+44. Describe Gibbs Sampling and discuss why is it used in training RBMs?
+Answer: Gibbs Sampling is a Markov Chain Monte Carlo (MCMC) method used to approximate the joint distribution of visible and hidden units in RBMs. It iteratively samples one set of variables (e.g., visible units) given the other (e.g., hidden units) until convergence. This is used to obtain samples from the RBM's distribution, which is essential for calculating expectations during training.
+
+45. Examine mode collapse in Generative Adversarial Networks (GANs) and why does it occur.
+Answer: Mode collapse occurs when the GAN generator produces only a limited variety of outputs, ignoring other possible patterns in the data. This happens because the generator finds a few patterns that can consistently fool the discriminator, leading to convergence where diversity is sacrificed, and the model is unable to represent the full data distribution.
+
+46. Explain the architecture of a Boltzmann Machine (BM) and its primary use case in machine learning.
+Answer: A Boltzmann Machine is an undirected, stochastic neural network consisting of a set of visible and hidden nodes. Each node is connected to every other node, making it a fully connected graph. Its primary use is to model complex probability distributions for tasks like unsupervised learning, pattern recognition, and combinatorial optimization.
+
+47. Differentiate the key structural difference between a Boltzmann Machine and a Restricted Boltzmann Machine (RBM).
+Answer: The key difference is that an RBM has a restricted architecture, meaning that there are no intra-layer connections between units in the same layer (e.g., no visible-visible or hidden-hidden connections). This forms a bipartite structure with visible and hidden layers connected only across layers, simplifying training and reducing computational complexity compared to standard Boltzmann Machines.
+
+48. Explain Autoregressive Models, and how do they generate new data?
+Answer: Autoregressive models, like PixelRNN or GPT, generate new data sequentially by predicting each data point conditioned on previous points. Each output element is modelled as a probability distribution dependent on earlier elements, enabling generation of complex sequential data like text or images by iteratively sampling from the learned distribution.
+
+49. Assess how does the Contrastive Divergence (CD) algorithm work for training RBMs?
+Answer: The Contrastive Divergence (CD) algorithm is an approximate method for training RBMs. It involves the following steps: (1) Performing a forward pass to calculate the hidden activations given the visible units, (2) Reconstructing the visible units using sampled hidden activations, (3) Performing a backward pass to obtain the reconstructed hidden units, and (4) Updating weights using the difference between the initial and reconstructed pairs. This process is repeated iteratively until convergence.
+
+50. Argue about the statement : Restricted Boltzmann Machines (RBMs) considered building blocks for Deep Belief Networks (DBNs).
+Answer: RBMs are considered building blocks for DBNs because they can be stacked and trained layer-by-layer to form deeper networks. Each RBM in the stack learns to capture more abstract features from the layer below it. The DBN uses this hierarchy to model complex data representations and generate new samples by sampling from its learned distribution.
+
+51. Interpret about Named Entity Recognition (NER) in NLP
+Answer: Named Entity Recognition (NER) is an NLP technique used to identify and categorize named entities (e.g., names of people, organizations, dates, and locations) in text. NER helps extract structured information from unstructured text, enabling applications like information retrieval and question answering.
+
+52. Analyze the concept of Lemmatization.
+Answer: Lemmatization is the process of reducing a word to its base or root form, called a lemma, using vocabulary and morphological analysis. Unlike stemming, lemmatization ensures that the resultant base word is a proper word with meaning. For example, the words "running" and "ran" are both converted to the base form "run".
